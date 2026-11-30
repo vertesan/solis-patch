@@ -57,6 +57,14 @@ bash gradlew :app:packageArtifacts
 
 Open `build/distributions/` for the installable debug APK and the unsigned release APK. The app version name and code are set in `gradle.properties`.
 
+For debug variant, run this:
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+The output file is located at `app/build/outputs/apk/debug/app-debug.apk`.
+
 ## Credits
 
 - [Vector](https://github.com/JingMatrix/Vector)
