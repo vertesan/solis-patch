@@ -1,0 +1,138 @@
+<resources>
+    <string name="rt_stage_cover">Concert preview reveal</string>
+    <string name="rt_stage_render_end">Concert camera render completion</string>
+    <string name="rt_msg_preview_rendered">first playback frame rendered</string>
+    <string name="rt_msg_preview_fallback">resumed normal reveal</string>
+    <string name="rt_stage_360_controls">360° Live controls</string>
+    <string name="rt_msg_360_controls">360° controls fitted to safe area</string>
+    <string name="rt_stage_360_start">360° Live viewport</string>
+    <string name="rt_stage_360_end">360° Live layout restoration</string>
+    <string name="rt_msg_360_ready">360° Live preview ready</string>
+    <string name="rt_stage_runtime">Runtime</string>
+    <string name="rt_stage_camera">Camera</string>
+    <string name="rt_stage_depth">Camera depth of field</string>
+    <string name="rt_stage_disable">Camera release</string>
+    <string name="rt_stage_frame">Camera frame update</string>
+    <string name="rt_stage_lifecycle">Live player lifecycle</string>
+    <string name="rt_stage_live">Performer roster</string>
+    <string name="rt_stage_manual">Manual camera update</string>
+    <string name="rt_stage_graphics">Graphics settings</string>
+    <string name="rt_stage_fps">Unity frame rate</string>
+    <string name="rt_stage_game_fps">Game frame rate</string>
+    <string name="rt_stage_update">Live settings update</string>
+    <string name="rt_stage_orientation">Screen orientation</string>
+    <string name="rt_stage_reflections">Planar reflections</string>
+    <string name="rt_stage_portrait">Portrait concert</string>
+    <string name="rt_stage_portrait_start">Concert preview layout</string>
+    <string name="rt_stage_portrait_end">Concert layout restoration</string>
+    <string name="rt_stage_render">Render scale</string>
+    <string name="rt_stage_volume">Volume profile</string>
+    <string name="rt_stage_exceptions">Unity exceptions</string>
+    <string name="rt_stage_messages">Unity messages</string>
+    <string name="rt_stage_physics">Character physics</string>
+    <string name="rt_stage_skin_scale">Visual bone scale</string>
+    <string name="rt_stage_skin_bindings">Scaled renderers / helper bones</string>
+    <string name="rt_stage_physics_rigs">Overridden bones per rig (ID → count)</string>
+    <string name="rt_stage_physics_limits">Physics compatibility</string>
+    <string name="rt_stage_canvas">Canvas textures</string>
+    <string name="rt_stage_export">Texture export</string>
+    <string name="rt_stage_init">Unity initialization</string>
+    <string name="rt_stage_transport">gRPC client</string>
+    <string name="rt_msg_installed">Hook installed</string>
+    <string name="rt_msg_hook_missing">Hook unavailable on this game build</string>
+    <string name="rt_msg_ambiguous">Unavailable or ambiguous on this game build</string>
+    <string name="rt_msg_waiting">Waiting for Unity</string>
+    <string name="rt_msg_resolving">Resolving features</string>
+    <string name="rt_msg_camera_phase">Camera hooks (1/3)</string>
+    <string name="rt_msg_graphics_phase">Graphics and physics hooks (2/3)</string>
+    <string name="rt_msg_logs_phase">Diagnostics hooks (3/3)</string>
+    <string name="rt_msg_ready">Ready</string>
+    <string name="rt_msg_no_il2cpp">IL2CPP library unavailable</string>
+    <string name="rt_msg_no_exports">Required IL2CPP exports missing</string>
+    <string name="rt_msg_no_init_hook">Cannot register IL2CPP initialization hook</string>
+    <string name="rt_msg_wait_stage">waiting for stage layout</string>
+    <string name="rt_msg_wait_cast">waiting for live performers</string>
+    <string name="rt_msg_no_getter">selected performer has no concrete bone getter</string>
+    <string name="rt_msg_bone_error">selected performer\'s bone getter threw</string>
+    <string name="rt_msg_no_bone">selected humanoid bone unavailable</string>
+    <string name="rt_msg_reset">camera reset</string>
+    <string name="rt_msg_free">free camera</string>
+    <string name="rt_msg_follow">follow camera</string>
+    <string name="rt_msg_first">first-person camera</string>
+    <string name="rt_msg_enabled">camera enabled</string>
+    <string name="rt_msg_disabled">camera disabled</string>
+    <string name="rt_msg_no_mesh">first-person: no named head/face/hair renderers found; geometry unchanged</string>
+    <string name="rt_msg_head">first person: tracking live head</string>
+    <string name="rt_msg_track">follow/orbit: tracking live bone</string>
+    <string name="rt_msg_method_missing">unavailable: required 6.1.1 method missing</string>
+    <string name="rt_msg_bad_roster">unavailable: live roster signature mismatch</string>
+    <string name="rt_msg_camera_ready">ready; waiting for a live player</string>
+    <string name="rt_msg_hook_error">unavailable: hook registration failed</string>
+    <string name="rt_msg_volume">unsupported: no matching profile-index setting in SolisQualityManager 6.1.1</string>
+    <string name="rt_msg_physics">ready: damping, stiffness, spring, average, arm correction, scale and limits</string>
+    <string name="rt_msg_physics_missing">unavailable: required bone fields missing</string>
+    <string name="rt_msg_physics_unsupported">6.1.1 has no pendulum, pendulumRange or rootWeight fields</string>
+    <string name="rt_msg_restore">restored game framing</string>
+    <string name="rt_msg_restore_failed">could not fully restore game framing</string>
+    <string name="rt_msg_preview_ready">3D concert preview ready</string>
+    <string name="rt_msg_layout_missing">unavailable: concert camera or layout missing</string>
+    <string name="rt_msg_render_target">unavailable: concert render target rebuild failed</string>
+    <string name="rt_msg_layout_refresh">unavailable: concert layout refresh failed</string>
+    <string name="rt_msg_layout_metadata">unavailable: missing concert viewport metadata</string>
+    <string name="rt_msg_texture_dir">failed to write export directory</string>
+    <string name="rt_msg_readback">unavailable: required GPU readback methods missing</string>
+    <string name="rt_fmt_preview">Full-screen concert preview at %1$s × %2$s</string>
+    <string name="rt_fmt_saved">Saved %1$s</string>
+    <string name="rt_fmt_roster">Unexpected SetActors parameter: %1$s</string>
+    <string name="rt_fmt_overlay">%1$s\n%2$s</string>
+    <!-- The English native status strings are a compatibility contract with existing embedded modules. -->
+    <array name="rt_static_messages">
+        <item>@string/rt_msg_installed</item>
+        <item>@string/rt_msg_hook_missing</item>
+        <item>@string/rt_msg_ambiguous</item>
+        <item>@string/rt_msg_waiting</item>
+        <item>@string/rt_msg_resolving</item>
+        <item>@string/rt_msg_camera_phase</item>
+        <item>@string/rt_msg_graphics_phase</item>
+        <item>@string/rt_msg_logs_phase</item>
+        <item>@string/rt_msg_ready</item>
+        <item>@string/rt_msg_no_il2cpp</item>
+        <item>@string/rt_msg_no_exports</item>
+        <item>@string/rt_msg_no_init_hook</item>
+        <item>@string/rt_msg_wait_stage</item>
+        <item>@string/rt_msg_wait_cast</item>
+        <item>@string/rt_msg_no_getter</item>
+        <item>@string/rt_msg_bone_error</item>
+        <item>@string/rt_msg_no_bone</item>
+        <item>@string/rt_msg_reset</item>
+        <item>@string/rt_msg_free</item>
+        <item>@string/rt_msg_follow</item>
+        <item>@string/rt_msg_first</item>
+        <item>@string/rt_msg_enabled</item>
+        <item>@string/rt_msg_disabled</item>
+        <item>@string/rt_msg_no_mesh</item>
+        <item>@string/rt_msg_head</item>
+        <item>@string/rt_msg_track</item>
+        <item>@string/rt_msg_method_missing</item>
+        <item>@string/rt_msg_bad_roster</item>
+        <item>@string/rt_msg_camera_ready</item>
+        <item>@string/rt_msg_hook_error</item>
+        <item>@string/rt_msg_volume</item>
+        <item>@string/rt_msg_physics</item>
+        <item>@string/rt_msg_physics_missing</item>
+        <item>@string/rt_msg_physics_unsupported</item>
+        <item>@string/rt_msg_restore</item>
+        <item>@string/rt_msg_restore_failed</item>
+        <item>@string/rt_msg_preview_ready</item>
+        <item>@string/rt_msg_360_ready</item>
+        <item>@string/rt_msg_preview_rendered</item>
+        <item>@string/rt_msg_preview_fallback</item>
+        <item>@string/rt_msg_360_controls</item>
+        <item>@string/rt_msg_layout_missing</item>
+        <item>@string/rt_msg_render_target</item>
+        <item>@string/rt_msg_layout_refresh</item>
+        <item>@string/rt_msg_layout_metadata</item>
+        <item>@string/rt_msg_texture_dir</item>
+        <item>@string/rt_msg_readback</item>
+    </array>
+</resources>

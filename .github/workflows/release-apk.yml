@@ -1,0 +1,74 @@
+name: Build release APK
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    environment: release
+    timeout-minutes: 30
+    env:
+      RELEASE_APK: solis-patch-${{ github.ref_name }}-release.apk
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Install Android build tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-37.1' 'build-tools;37.0.0' 'ndk;27.2.12479018' 'cmake;3.31.5'
+
+      - name: Build release
+        run: bash gradlew :app:assembleRelease
+
+      - name: Sign release APK
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          : "${RELEASE_KEYSTORE_BASE64:?Missing release environment secret RELEASE_KEYSTORE_BASE64}"
+          : "${RELEASE_KEYSTORE_PASSWORD:?Missing release environment secret RELEASE_KEYSTORE_PASSWORD}"
+          : "${RELEASE_KEY_ALIAS:?Missing release environment secret RELEASE_KEY_ALIAS}"
+          export RELEASE_KEY_PASSWORD="${RELEASE_KEY_PASSWORD:-$RELEASE_KEYSTORE_PASSWORD}"
+
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/solis-keystore.XXXXXXXX")
+          trap 'rm -f -- "$keystore"' EXIT
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign \
+            --ks "$keystore" --ks-key-alias "$RELEASE_KEY_ALIAS" \
+            --ks-pass env:RELEASE_KEYSTORE_PASSWORD --key-pass env:RELEASE_KEY_PASSWORD \
+            --out "$RELEASE_APK" app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Verify release APK
+        run: |
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          "$tools/apksigner" verify --verbose --print-certs "$RELEASE_APK"
+          "$tools/zipalign" -c -P 16 4 "$RELEASE_APK"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: ${{ env.RELEASE_APK }}
+          archive: false
+          if-no-files-found: error

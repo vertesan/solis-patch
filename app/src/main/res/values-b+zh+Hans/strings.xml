@@ -1,0 +1,19 @@
+<resources>
+    <string name="nav_camera">相机</string>
+    <string name="nav_graphics">画面</string>
+    <string name="nav_logs">日志</string>
+    <string name="nav_tools">工具</string>
+    <string name="appearance_title">外观</string>
+    <string name="preference_language">应用语言</string>
+    <string name="preference_theme">主题</string>
+    <string name="theme_system">系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="language_system">跟随系统语言</string>
+    <string name="connection_online">游戏已连接</string>
+    <string name="connection_offline">游戏未连接</string>
+    <string name="dismiss_appearance">关闭外观设置</string>
+    <string name="module_description">为 IDOLY PRIDE 提供原生 HTTP 和 IL2CPP 钩子</string>
+    <string name="nav_motion">动态</string>
+    <string name="back_to_tools">返回工具</string>
+</resources>

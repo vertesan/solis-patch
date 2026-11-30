@@ -1,0 +1,19 @@
+<resources>
+    <string name="nav_camera">カメラ</string>
+    <string name="nav_graphics">画質</string>
+    <string name="nav_logs">ログ</string>
+    <string name="nav_tools">ツール</string>
+    <string name="appearance_title">外観</string>
+    <string name="preference_language">アプリの言語</string>
+    <string name="preference_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="language_system">システムの言語を使用</string>
+    <string name="connection_online">ゲーム接続中</string>
+    <string name="connection_offline">ゲーム未接続</string>
+    <string name="dismiss_appearance">外観設定を閉じる</string>
+    <string name="module_description">IDOLY PRIDE 用のネイティブ HTTP・IL2CPP フック</string>
+    <string name="nav_motion">モーション</string>
+    <string name="back_to_tools">ツールに戻る</string>
+</resources>

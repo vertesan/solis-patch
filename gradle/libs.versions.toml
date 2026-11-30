@@ -1,0 +1,21 @@
+[versions]
+agp = "9.3.3"
+kotlin = "2.4.21"
+compose-bom = "2026.11.01"
+activity = "1.13.0"
+xdl = "2.4.0"
+shadowhook = "2.0.1"
+xposed-api = "102.0.0"
+
+[libraries]
+zipflinger = { module = "com.android:zipflinger", version.ref = "agp" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+xdl = { group = "io.github.hexhacking", name = "xdl", version.ref = "xdl" }
+shadowhook = { group = "com.bytedance.android", name = "shadowhook", version.ref = "shadowhook" }
+libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "xposed-api" }
+
+[plugins]
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+agp-app = { id = "com.android.application", version.ref = "agp" }
